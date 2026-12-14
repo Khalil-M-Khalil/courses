@@ -28,7 +28,7 @@
 
 ## Official Guides & Contact
 - Arabic 18-page PDF Guide: https://khalil-m-khalil.github.io/courses/assets/Khalil-Cybersecurity-Tracks-2026-AR.pdf
-- English 2-page PDF Brief: https://khalil-m-khalil.github.io/courses/assets/Khalil-Cybersecurity-Tracks-2026-EN.pdf
+- English 18-page PDF Guide: https://khalil-m-khalil.github.io/courses/assets/Khalil-Cybersecurity-Tracks-2026-EN.pdf
 - Email: khalilmkhalil0937@gmail.com
 - LinkedIn: https://www.linkedin.com/in/khalil-m-khalil09/
 - GitHub: https://github.com/Khalil-M-Khalil

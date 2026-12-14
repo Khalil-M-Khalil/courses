@@ -325,7 +325,7 @@
       bento_lime: {
         meta: '04 · 2026 PDF SYLLABUS',
         title: 'EXPORT ALL 10 TRACK SPECS',
-        desc: 'Formatted 2-page PDF guide covering hour splits (30% theory / 50% labs / 20% projects), pricing, salaries, and certifications.',
+        desc: 'Official 18-page PDF guide (full EN translation): pricing, hour splits (30% theory / 50% labs / 20% projects), salaries, and certifications.',
         btn: 'DOWNLOAD GUIDE .PDF ↓'
       },
       cust_eyebrow: '04 · IT, DESIGN & CUSTOM COURSES',
