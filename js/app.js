@@ -1171,6 +1171,17 @@
     }
   }
 
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params || {});
+      }
+      if (typeof window.clarity === 'function') {
+        window.clarity('event', name);
+      }
+    } catch (e) {}
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_PLAN, JSON.stringify(state.plan));
@@ -1377,6 +1388,7 @@
     } else {
       state.plan.splice(idx, 1);
     }
+    trackEvent('plan_toggle', { course_id: id, action: idx === -1 ? 'add' : 'remove' });
     saveState();
     updateCounters();
     renderCatalog();
@@ -1403,6 +1415,7 @@
   function openDrawer(tabName, courseId) {
     if (courseId) state.activeId = courseId;
     if (tabName) state.tab = tabName;
+    trackEvent('drawer_open', { tab: state.tab, course_id: state.activeId });
     syncDrawerTabs();
     renderDrawerBody();
     el.suiteDrawer.classList.add('is-open');
@@ -1832,6 +1845,7 @@
         if (next && next !== state.lang) {
           state.lang = next;
           saveLang(next);
+          trackEvent('lang_switch', { lang: next });
           applyStaticI18n();
           window.requestAnimationFrame(measure);
         }
@@ -1844,6 +1858,7 @@
         if (nextTheme && nextTheme !== state.theme) {
           state.theme = nextTheme;
           saveTheme(nextTheme);
+          trackEvent('theme_switch', { theme: nextTheme });
           applyTheme();
         }
       });
