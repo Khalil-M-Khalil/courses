@@ -365,7 +365,7 @@ body.is-ready .viewfinder {
   position: absolute;
   width: 24px;
   height: 24px;
-  z-index: 4;
+  z-index: 6;
   pointer-events: none;
 }
 
@@ -448,15 +448,15 @@ body.is-ready .viewfinder {
 .hero-name {
   position: absolute;
   inset-inline-start: auto;
-  inset-inline-end: clamp(230px, 23.5vw, 315px);
-  bottom: -14px;
+  inset-inline-end: clamp(278px, 27vw, 370px);
+  bottom: -8px;
   z-index: 5;
   margin: 0;
   text-align: end;
   font-family: var(--f-display);
-  font-size: clamp(3.9rem, 11.8vw, 9.6rem);
-  line-height: 0.87;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.6rem, 11vw, 8.8rem);
+  line-height: 1.02;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
   color: var(--paper);
   mix-blend-mode: difference;
@@ -467,6 +467,8 @@ body.is-ready .viewfinder {
 }
 
 [dir="rtl"] .hero-name {
+  inset-inline-end: clamp(230px, 23.5vw, 315px);
+  bottom: -14px;
   font-family: var(--f-ar);
   font-weight: 900;
   font-size: clamp(3.9rem, 11.4vw, 9.0rem);
@@ -480,6 +482,14 @@ body.is-ready .hero-name {
 
 .hero-name span {
   display: block;
+}
+
+.hero-name span + span {
+  margin-top: 0.07em;
+}
+
+[dir="rtl"] .hero-name span + span {
+  margin-top: 0;
 }
 
 .hero-stage.is-jolting .viewfinder {
@@ -1229,7 +1239,7 @@ body.is-ready .hero-aside {
   top: 0;
   left: 0;
   z-index: 35;
-  width: 310px;
+  width: 276px;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
@@ -2106,10 +2116,18 @@ body.is-ready .hero-aside {
   .nav-links {
     display: none;
   }
+  .nav-right {
+    gap: 6px;
+  }
+  .lang-btn {
+    padding: 5px 8px;
+    font-size: 0.65rem;
+  }
   .nav-bag-btn,
   .nav-cta {
-    padding: 7px 11px;
-    font-size: 0.68rem;
+    padding: 6px 9px;
+    font-size: 0.63rem;
+    white-space: nowrap;
   }
   .hero-grid {
     grid-template-columns: 1fr;

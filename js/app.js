@@ -23,7 +23,7 @@
       nav_custom: 'طلب خاص',
       nav_contact: 'التسجيل',
       nav_plan: 'خطتي',
-      nav_cta: 'واتساب ↗',
+      nav_cta: 'واتساب',
       hero_first: 'خليل',
       hero_last: 'خليل',
       hero_eyebrow: 'أكاديمية الأمن السيبراني · من الصفر للاحتراف',
@@ -197,7 +197,7 @@
       nav_custom: 'CUSTOM BRIEF',
       nav_contact: 'ENROLL',
       nav_plan: 'MY PLAN',
-      nav_cta: 'WHATSAPP ↗',
+      nav_cta: 'WHATSAPP',
       hero_first: 'KHALIL',
       hero_last: 'KHALIL',
       hero_eyebrow: 'CYBERSECURITY ACADEMY · ZERO TO HIRED',
@@ -1274,6 +1274,9 @@
     }
 
     el.catalogList.innerHTML = rows.join('');
+    activeCourseRow = null;
+    activeActionsRect = null;
+    hideFloatingPreview();
 
     var metrics = computePlanMetrics();
     if (el.dashMetrics) {
@@ -1546,8 +1549,13 @@
     fpTargetY: -999,
     fpCurrX: -999,
     fpCurrY: -999,
+    fpMinX: 14,
+    fpMaxX: 900,
     hoverCourse: false
   };
+
+  var activeCourseRow = null;
+  var activeActionsRect = null;
 
   function cacheTrackStacks() {
     // Kept as lightweight initializer hook
@@ -1620,6 +1628,8 @@
   }
 
   function measure() {
+    activeCourseRow = null;
+    activeActionsRect = null;
     metrics.vw = window.innerWidth;
     metrics.vh = window.innerHeight;
     metrics.maxScroll = Math.max(1, document.documentElement.scrollHeight - metrics.vh);
@@ -1737,8 +1747,8 @@
     }
 
     if (fpActive && el.floatingPreview) {
-      var clampX = Math.max(12, Math.min(metrics.vw - 328, anim.fpCurrX));
-      var clampY = Math.max(12, Math.min(metrics.vh - 235, anim.fpCurrY));
+      var clampX = Math.max(anim.fpMinX, Math.min(anim.fpMaxX, anim.fpCurrX));
+      var clampY = Math.max(14, Math.min(metrics.vh - 234, anim.fpCurrY));
       el.floatingPreview.style.transform = 'translate3d(' + clampX.toFixed(1) + 'px, ' + clampY.toFixed(1) + 'px, 0)';
     }
 
@@ -1807,27 +1817,17 @@
 
       if (canHover) {
         el.catalogList.addEventListener('pointerover', function (ev) {
-          var row = ev.target.closest('.course-row');
-          if (!row || !el.floatingPreview) return;
-          var c = findCourse(row.getAttribute('data-course-id'));
-          if (el.floatingPreviewImg && el.floatingPreviewImg.getAttribute('src') !== c.img) {
-            el.floatingPreviewImg.setAttribute('src', c.img);
-            el.floatingPreviewImg.setAttribute('alt', c[state.lang].title);
-          }
-          if (el.floatingPreviewTag) el.floatingPreviewTag.textContent = c.tag;
-          anim.hoverCourse = true;
-          el.floatingPreview.classList.add('is-visible');
-          updatePreviewPointer(ev);
+          handleCatalogPointer(ev);
         });
 
         el.catalogList.addEventListener('pointermove', function (ev) {
-          if (!anim.hoverCourse) return;
-          updatePreviewPointer(ev);
+          handleCatalogPointer(ev);
         }, { passive: true });
 
         el.catalogList.addEventListener('pointerleave', function () {
-          anim.hoverCourse = false;
-          if (el.floatingPreview) el.floatingPreview.classList.remove('is-visible');
+          activeCourseRow = null;
+          activeActionsRect = null;
+          hideFloatingPreview();
         });
       }
     }
@@ -1964,10 +1964,92 @@
     requestFrame(false);
   }
 
-  function updatePreviewPointer(ev) {
-    var offsetX = state.lang === 'ar' ? -338 : 26;
-    anim.fpTargetX = ev.clientX + offsetX;
-    anim.fpTargetY = ev.clientY - 105;
+  function hideFloatingPreview() {
+    anim.hoverCourse = false;
+    if (el.floatingPreview) el.floatingPreview.classList.remove('is-visible');
+  }
+
+  function isPointerInActionZone(ev) {
+    if (ev.target.closest('.course-actions')) return true;
+    if (!activeActionsRect) return false;
+    if (state.lang === 'ar') return ev.clientX <= activeActionsRect.right + 14;
+    return ev.clientX >= activeActionsRect.left - 14;
+  }
+
+  function handleCatalogPointer(ev) {
+    var row = ev.target.closest('.course-row');
+    if (!row || !el.floatingPreview) {
+      hideFloatingPreview();
+      return;
+    }
+
+    if (row !== activeCourseRow) {
+      activeCourseRow = row;
+      var act = row.querySelector('.course-actions');
+      activeActionsRect = act ? act.getBoundingClientRect() : null;
+    }
+
+    if (isPointerInActionZone(ev)) {
+      hideFloatingPreview();
+      return;
+    }
+
+    var wasHidden = !anim.hoverCourse;
+    var c = findCourse(row.getAttribute('data-course-id'));
+    if (el.floatingPreviewImg && el.floatingPreviewImg.getAttribute('src') !== c.img) {
+      el.floatingPreviewImg.setAttribute('src', c.img);
+      el.floatingPreviewImg.setAttribute('alt', c[state.lang].title);
+    }
+    if (el.floatingPreviewTag) el.floatingPreviewTag.textContent = c.tag;
+
+    anim.hoverCourse = true;
+    el.floatingPreview.classList.add('is-visible');
+    updatePreviewPointer(ev, wasHidden);
+  }
+
+  function updatePreviewPointer(ev, snap) {
+    var previewW = 276;
+    var previewH = 220;
+    var minSafeX = 14;
+    var maxSafeX = Math.max(minSafeX, metrics.vw - previewW - 14);
+
+    if (activeActionsRect) {
+      if (state.lang === 'ar') {
+        minSafeX = Math.max(14, activeActionsRect.right + 18);
+      } else {
+        maxSafeX = Math.min(maxSafeX, activeActionsRect.left - previewW - 18);
+      }
+    }
+    maxSafeX = Math.max(minSafeX, maxSafeX);
+
+    var tx;
+    if (state.lang === 'ar') {
+      tx = ev.clientX + 26;
+      if (tx > maxSafeX && (ev.clientX - previewW - 22) >= minSafeX) {
+        tx = ev.clientX - previewW - 22;
+      }
+    } else {
+      tx = ev.clientX - previewW - 22;
+      if (tx < minSafeX && (ev.clientX + 26) <= maxSafeX) {
+        tx = ev.clientX + 26;
+      }
+    }
+    tx = Math.max(minSafeX, Math.min(maxSafeX, tx));
+
+    var ty = ev.clientY - 108;
+    if (tx <= ev.clientX + 10 && tx + previewW >= ev.clientX - 10) {
+      ty = ev.clientY > previewH + 96 ? ev.clientY - previewH - 22 : ev.clientY + 26;
+    }
+    ty = Math.max(14, Math.min(metrics.vh - previewH - 14, ty));
+
+    anim.fpMinX = minSafeX;
+    anim.fpMaxX = maxSafeX;
+    anim.fpTargetX = tx;
+    anim.fpTargetY = ty;
+    if (snap) {
+      anim.fpCurrX = tx;
+      anim.fpCurrY = ty;
+    }
     requestFrame(false);
   }
 
