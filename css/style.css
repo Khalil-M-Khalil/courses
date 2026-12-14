@@ -448,13 +448,13 @@ body.is-ready .viewfinder {
 .hero-name {
   position: absolute;
   inset-inline-start: auto;
-  inset-inline-end: clamp(145px, 16.5vw, 225px);
-  bottom: 4px;
+  inset-inline-end: clamp(230px, 23.5vw, 315px);
+  bottom: -14px;
   z-index: 5;
   margin: 0;
   text-align: end;
   font-family: var(--f-display);
-  font-size: clamp(4.6rem, 14.5vw, 11.8rem);
+  font-size: clamp(3.9rem, 11.8vw, 9.6rem);
   line-height: 0.87;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -469,7 +469,7 @@ body.is-ready .viewfinder {
 [dir="rtl"] .hero-name {
   font-family: var(--f-ar);
   font-weight: 900;
-  font-size: clamp(4.6rem, 14.2vw, 11.4rem);
+  font-size: clamp(3.9rem, 11.4vw, 9.0rem);
   line-height: 0.94;
   letter-spacing: 0;
 }
@@ -2124,10 +2124,10 @@ body.is-ready .hero-aside {
   }
   .hero-name,
   [dir="rtl"] .hero-name {
-    font-size: clamp(3.3rem, 16vw, 4.8rem);
+    font-size: clamp(2.8rem, 13.5vw, 4.1rem);
     inset-inline-start: 10px;
     inset-inline-end: auto;
-    bottom: 10px;
+    bottom: -4px;
     text-align: start;
   }
   .dashboard-bar {
