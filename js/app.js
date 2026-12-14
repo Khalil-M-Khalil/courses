@@ -27,12 +27,12 @@
       hero_first: 'خليل',
       hero_last: 'خليل',
       hero_eyebrow: 'أكاديمية الأمن السيبراني · من الصفر للاحتراف',
-      hero_pitch: '10 مسارات أمن سيبراني عملية تبدأ بمرحلة تأسيس موحدة 120 ساعة، وصولاً لمشاريع حقيقية، سيرة ATS، وتجهيز كامل لمقابلات العمل.',
+      hero_pitch: '10 مسارات أمن سيبراني عملية تبدأ بتأسيس مشترك (120س من أصل 300 إلى 720س)، مع مختبرات خاصة أبنيها خصيصاً لاختصاصك وكورسك وصولاً لمشاريع حقيقية ومقابلات العمل.',
       stat_1_lbl: 'تخصص سيبراني',
       stat_2_lbl: 'نمو حتى 2034',
       stat_3_lbl: 'الاشتراك الشهري',
       hero_cta: 'استعرض المسارات العشرة',
-      hero_note: 'دليل تشرين الثاني 2026 · تأسيس 120 ساعة · تدريب 6 أيام أسبوعياً',
+      hero_note: 'دليل تشرين الثاني 2026 · مختبرات عملية مبنية خصيصاً لمسارك · 6 أيام أسبوعياً',
       tl_0: '00 · المقدمة',
       tl_1: '01 · المجالات الأربعة',
       tl_2: '02 · الكتالوج (10)',
@@ -65,7 +65,7 @@
       f_inf: 'شبكات وسحابة (3)',
       dash_open_btn: 'فتح الخطة ↗',
       about_eyebrow: '03 · معادلة التحول الحقيقية',
-      manifesto: 'النمو المتوقع للأمن السيبراني 29% حتى 2034 (مكتب الإحصاء الأمريكي)، و89% من مدراء التوظيف يقبلون الشهادة المبتدئة بلا خبرة مسبقة. الذكاء الاصطناعي يسرّع العمل لكن التحقيق والحكم المهني وعرض المخاطر للإدارة تبقى بيدك أنت. منهجنا مقسّم بوضوح: 30% نظري، 50% مختبرات تطبيقية، و20% مشاريع ومقابلات.',
+      manifesto: 'النمو المتوقع للأمن السيبراني 29% حتى 2034 (مكتب الإحصاء الأمريكي)، و89% من مدراء التوظيف يقبلون الشهادة المبتدئة بلا خبرة مسبقة. منهجنا مقسّم بوضوح: 30% نظري، 50% مختبرات عملية تشمل بيئات وتحديات أبنيها خصيصاً لاختصاصك وليس فقط روابط الإنترنت الجاهزة، و20% مشاريع ومقابلات.',
       fin_eyebrow: '05 · جاهز للخطوة الأولى',
       fin_title: 'حوّل المسار لوظيفة حقيقية',
       fin_wa: 'سجّل عبر واتساب',
@@ -128,13 +128,13 @@
           ]
         },
         {
-          meta: '02 · مختبرات مجانية',
-          title: 'منصات التطبيق الموصى بها',
+          meta: '02 · مختبرات مخصّصة + منصات مساندة',
+          title: 'مختبرات عملية أبنيها لاختصاصك',
           items: [
-            'الأساسيات والهجوم: OverTheWire Bandit، TryHackMe، HackTheBox',
-            'الويب والتطبيقات: PortSwigger Academy وOWASP Juice Shop',
-            'الدفاع والتحقيق: LetsDefend وCyberDefenders',
-            'السحابة والتهديدات: flaws.cloud، MITRE ATT&CK وMalwareBazaar'
+            'بيئات خاصة أبنيها لك: لابات ثغرات محلية بـ Docker، سجلات SIEM، وقضايا تحقيق مصمّمة خصيصاً لكورسك',
+            'تحديات هجوم وتصحيح الكود: تكتشف الثغرة عملياً ثم تعالج الكود المصاب بيدك كخبرة حقيقية',
+            'منصات مساندة إضافية (للهجوم والويب): OverTheWire، TryHackMe، HackTheBox وPortSwigger',
+            'منصات مساندة إضافية (للدفاع والسحابة): LetsDefend، CyberDefenders، flaws.cloud وMalwareBazaar'
           ]
         },
         {
@@ -156,7 +156,7 @@
       },
       cust_eyebrow: '04 · IT، التصميم، ومسارك الخاص',
       cust_heading: 'مو بس الأمن السيبراني.',
-      cust_desc: 'أقدّم أيضاً تدريبات عملية مخصّصة في أساسيات الـ IT، التصميم الجرافيكي وبناء الهوية، الموشن غرافيك، وأتمتة الذكاء الاصطناعي. إذا براسك كورس معيّن أو هدف محدد، اكتب وصفه تحت لتتجهّز رسالتك وتنبعت فوراً عبر واتساب.',
+      cust_desc: 'أقدّم أيضاً تدريبات ومختبرات عملية مبنية خصيصاً بالكامل في أساسيات الـ IT، التصميم الجرافيكي وبناء الهوية، الموشن غرافيك، وأتمتة الذكاء الاصطناعي. إذا براسك كورس معيّن أو هدف محدد، اكتب وصفه تحت لتتجهّز رسالتك وتنبعت فوراً عبر واتساب.',
       cust_scope_lbl: 'اختر المجال:',
       cust_level_lbl: 'مستواك الحالي:',
       cust_name_lbl: 'الاسم (اختياري)',
@@ -201,12 +201,12 @@
       hero_first: 'KHALIL',
       hero_last: 'KHALIL',
       hero_eyebrow: 'CYBERSECURITY ACADEMY · ZERO TO HIRED',
-      hero_pitch: '10 hands-on cybersecurity tracks starting with a shared 120h foundation phase through live lab projects, ATS CV prep, and mock interviews.',
+      hero_pitch: '10 hands-on cybersecurity tracks starting with a 120h shared foundation (out of 300-720h total) and bespoke practice labs engineered specifically for your chosen track and course.',
       stat_1_lbl: 'CYBER TRACKS',
       stat_2_lbl: 'BLS GROWTH',
       stat_3_lbl: 'MONTHLY TUITION',
       hero_cta: 'EXPLORE ALL 10 TRACKS',
-      hero_note: 'NOV 2026 EDITION · 120H FOUNDATION · 6 DAYS/WEEK',
+      hero_note: 'NOV 2026 EDITION · BESPOKE TRACK LABS BUILT FOR YOU · 6 DAYS/WEEK',
       tl_0: '00 · INTRO',
       tl_1: '01 · 4 DOMAINS',
       tl_2: '02 · 10 TRACKS',
@@ -239,7 +239,7 @@
       f_inf: 'INFRA & MALWARE (3)',
       dash_open_btn: 'OPEN PLAN ↗',
       about_eyebrow: '03 · THE TRAINING DOCTRINE',
-      manifesto: 'Cybersecurity employment is projected to grow 29% through 2034 (BLS), and 89% of hiring managers accept an entry certification without prior job experience. AI accelerates routine work, yet investigation, risk judgment, and executive reporting remain human. Every track follows a 30% theory, 50% hands-on labs, and 20% capstone + interview cadence.',
+      manifesto: 'Cybersecurity employment is projected to grow 29% through 2034 (BLS), and 89% of hiring managers accept an entry certification without prior job experience. Every track follows a 30% theory, 50% hands-on practice featuring custom-built labs engineered specifically for your track rather than public links alone, and 20% capstone + interview cadence.',
       fin_eyebrow: '05 · READY TO START',
       fin_title: "LET'S BUILD YOUR CAREER",
       fin_wa: 'ENROLL ON WHATSAPP',
@@ -302,13 +302,13 @@
           ]
         },
         {
-          meta: '02 · FREE SANDBOXES',
-          title: 'SUPPORTING HANDS-ON LABS',
+          meta: '02 · BESPOKE LABS + SUPPORTING SANDBOXES',
+          title: 'CUSTOM LABS BUILT FOR YOUR TRACK',
           items: [
-            'Basics & Red Team: OverTheWire Bandit, TryHackMe & HackTheBox',
-            'Web & AppSec: PortSwigger Web Academy & OWASP Juice Shop',
-            'Defense & DFIR: LetsDefend & CyberDefenders',
-            'Cloud & Threats: flaws.cloud, MITRE ATT&CK & MalwareBazaar'
+            'Engineered Specifically for Your Course: isolated Docker vulnerability labs, SIEM logs & DFIR cases built by me',
+            'Break & Patch Drills: exploit the intentional flaw, then fix the underlying vulnerable code yourself',
+            'Supplemental Practice (Offense & Web): OverTheWire Bandit, TryHackMe, HackTheBox & PortSwigger',
+            'Supplemental Practice (Defense & Cloud): LetsDefend, CyberDefenders, flaws.cloud & MalwareBazaar'
           ]
         },
         {
@@ -330,7 +330,7 @@
       },
       cust_eyebrow: '04 · IT, DESIGN & CUSTOM COURSES',
       cust_heading: 'BEYOND CYBERSECURITY.',
-      cust_desc: 'I also teach practical, tailor-made courses in General IT fundamentals, Brand & Graphic Design, Motion Graphics, and AI workflows. Have a specific course or skill in mind? Describe it below to generate a clean brief and send it directly to my WhatsApp.',
+      cust_desc: 'I also design and build tailored practical courses and custom exercises in General IT, Brand & Graphic Design, Motion Graphics, and AI workflows. Have a specific course or skill in mind? Describe it below to generate a clean brief and send it directly to my WhatsApp.',
       cust_scope_lbl: 'SELECT DISCIPLINE:',
       cust_level_lbl: 'CURRENT LEVEL:',
       cust_name_lbl: 'YOUR NAME (OPTIONAL)',
