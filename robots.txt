@@ -1,7 +1,7 @@
-User-agent: *
+User-agent: Googlebot
 Allow: /
 
-User-agent: Googlebot
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
@@ -13,13 +13,22 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: ClaudeBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: https://khalil-m-khalil.github.io/courses/sitemap.xml

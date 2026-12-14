@@ -28,21 +28,76 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Khalil Khalil Academy & Cybersecurity Tracks",
-    "url": "https://khalil-m-khalil.github.io/courses/",
-    "description": "Bilingual Arabic & English interactive academy offering 10 structured cybersecurity tracks ($90-$170/mo with a shared 120-hour foundation phase) plus custom training in General IT, Brand & Graphic Design, Motion Graphics, and AI workflows.",
-    "founder": {
-      "@type": "Person",
-      "name": "Khalil Mohammad Khalil",
-      "alternateName": ["Khalil Khalil", "Khalil Muhammad Khaleel"],
-      "url": "https://khalil-m-khalil.github.io/",
-      "sameAs": [
-        "https://khalil-m-khalil.github.io/",
-        "https://github.com/Khalil-M-Khalil",
-        "https://www.linkedin.com/in/khalil-m-khalil09/"
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://khalil-m-khalil.github.io/courses/#webpage",
+        "url": "https://khalil-m-khalil.github.io/courses/",
+        "name": "Khalil Khalil | 10 Cybersecurity Career Tracks & Bespoke Training (2026)",
+        "isPartOf": { "@id": "https://khalil-m-khalil.github.io/#website" },
+        "mainEntity": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" },
+        "inLanguage": ["ar", "en"]
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://khalil-m-khalil.github.io/courses/#academy",
+        "name": "Khalil Khalil Cybersecurity Tracks & Bespoke Training",
+        "url": "https://khalil-m-khalil.github.io/courses/",
+        "description": "Bilingual Arabic & English interactive academy by Khalil Mohammad Khalil (Khalil Khalil, Homs, Syria) offering 10 structured cybersecurity tracks ($90-$170/mo with a 120-hour shared foundation) and custom-built hands-on labs engineered specifically per track and course, alongside bespoke training in IT, Graphic & Brand Design, Motion Graphics, and AI workflows.",
+        "founder": { "@id": "https://khalil-m-khalil.github.io/#person" },
+        "sameAs": [
+          "https://khalil-m-khalil.github.io/",
+          "https://github.com/Khalil-M-Khalil/courses",
+          "https://www.linkedin.com/in/khalil-m-khalil09/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://khalil-m-khalil.github.io/#person",
+        "name": "Khalil Mohammad Khalil",
+        "alternateName": ["Khalil Khalil", "Khalil Muhammad Khaleel"],
+        "url": "https://khalil-m-khalil.github.io/",
+        "image": "https://khalil-m-khalil.github.io/assets/portrait.webp",
+        "email": "mailto:khalilmkhalil0937@gmail.com",
+        "homeLocation": { "@type": "Place", "name": "Homs, Syria" },
+        "jobTitle": [
+          "AI Solutions Builder",
+          "Cybersecurity Instructor",
+          "Visual Designer"
+        ],
+        "award": [
+          "Highlighted by OffSec for documented race condition research (March 2026)",
+          "Ranked #1 in Syria and #177 worldwide (93% score) in Digital Forensics at Horizon Lab",
+          "Ranked #1 Cybersecurity Creator in Syria and Top 50 in the Arab World on Favikon"
+        ],
+        "sameAs": [
+          "https://khalil-m-khalil.github.io/",
+          "https://www.linkedin.com/in/khalil-m-khalil09/",
+          "https://github.com/Khalil-M-Khalil",
+          "https://www.instagram.com/khalil_m_khalil09/",
+          "https://www.facebook.com/kkalil.khalil",
+          "https://apps.microsoft.com/detail/9PNZ3593NFDC"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://khalil-m-khalil.github.io/courses/#tracks",
+        "name": "10 Cybersecurity Tracks (2026 Edition)",
+        "numberOfItems": 10,
+        "itemListElement": [
+          { "@type": "Course", "position": 1, "name": "GRC (Governance, Risk & Compliance)", "description": "6 months (300h): ISO 27001, NIST, SOC 2, PCI-DSS compliance and risk governance.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "90", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 2, "name": "SOC Analyst (Blue Team Defense)", "description": "7 months (420h): Splunk, Microsoft Sentinel, log monitoring, MITRE ATT&CK and Tier-1/2 triage.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "100", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 3, "name": "IAM (Identity & Access Management)", "description": "6 months (380h): Active Directory, Microsoft Entra ID, SSO, MFA and PAM.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "110", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 4, "name": "Network Security", "description": "7 months (450h): Fortinet, Palo Alto firewalls, VLAN isolation, VPNs and IDS/IPS.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "115", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 5, "name": "Cyber Threat Intelligence (CTI)", "description": "7 months (420h): OSINT, threat actors, IOCs, MITRE ATT&CK and intelligence briefings.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "120", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 6, "name": "DFIR (Digital Forensics & Incident Response)", "description": "7 months (500h): Ransomware containment, chain of custody, RAM and disk forensics.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "135", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 7, "name": "Penetration Testing (Ethical Hacking)", "description": "8 months (600h): OWASP Top 10, Burp Suite, Nmap, Metasploit and Active Directory pentesting.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "140", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 8, "name": "AppSec & DevSecOps", "description": "8 months (620h): Code review, threat modeling, SAST/DAST and CI/CD security automation.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "150", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 9, "name": "Cloud Security (AWS & Azure)", "description": "8 months (560h): Cloud IAM, Kubernetes, Terraform, IaC scanning and CSPM.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "155", "priceCurrency": "USD" } },
+          { "@type": "Course", "position": 10, "name": "Malware Analysis & Reverse Engineering", "description": "10 months (720h): Static and dynamic malware dissection using Ghidra, x64dbg and YARA.", "provider": { "@id": "https://khalil-m-khalil.github.io/courses/#academy" }, "offers": { "@type": "Offer", "price": "170", "priceCurrency": "USD" } }
+        ]
+      }
+    ]
   }
   </script>
 
