@@ -8,6 +8,7 @@
   'use strict';
 
   var STORAGE_LANG = 'khalil_cyber_lang_v1';
+  var STORAGE_THEME = 'khalil_cyber_theme_v1';
   var STORAGE_PLAN = 'khalil_cyber_plan_v1';
   var STORAGE_DONE = 'khalil_cyber_done_v1';
 
@@ -24,6 +25,8 @@
       nav_contact: 'التسجيل',
       nav_plan: 'خطتي',
       nav_cta: 'واتساب',
+      theme_dark_lbl: 'الوضع الداكن',
+      theme_light_lbl: 'الوضع الفاتح',
       hero_first: 'خليل',
       hero_last: 'خليل',
       hero_eyebrow: 'أكاديمية الأمن السيبراني · من التأسيس إلى الجاهزية',
@@ -198,6 +201,8 @@
       nav_contact: 'ENROLL',
       nav_plan: 'MY PLAN',
       nav_cta: 'WHATSAPP',
+      theme_dark_lbl: 'Dark mode',
+      theme_light_lbl: 'Light mode',
       hero_first: 'KHALIL',
       hero_last: 'KHALIL',
       hero_eyebrow: 'CYBERSECURITY ACADEMY · FOUNDATION TO FIELD-READY',
@@ -1010,6 +1015,7 @@
 
   var state = {
     lang: loadLang(),
+    theme: loadTheme(),
     filter: 'all',
     activeId: 'grc',
     tab: 'syllabus',
@@ -1023,6 +1029,8 @@
     html: document.documentElement,
     siteNav: document.getElementById('siteNav'),
     langBtns: document.querySelectorAll('.lang-btn'),
+    themeBtns: document.querySelectorAll('.theme-btn'),
+    themeMeta: document.querySelector('meta[name="theme-color"]'),
     navCtaLink: document.getElementById('navCtaLink'),
     hero: document.getElementById('hero'),
     heroStage: document.getElementById('heroStage'),
@@ -1092,6 +1100,57 @@
 
   function saveLang(lang) {
     try { localStorage.setItem(STORAGE_LANG, lang); } catch (e) {}
+  }
+
+  function loadTheme() {
+    try {
+      var v = localStorage.getItem(STORAGE_THEME);
+      return v === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      return 'dark';
+    }
+  }
+
+  function saveTheme(theme) {
+    try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {}
+  }
+
+  function getLightCardSrc(darkSrc) {
+    if (!darkSrc) return darkSrc;
+    return darkSrc.replace(/(\.webp)(\?.*)?$/i, '-light$1$2');
+  }
+
+  function getThemeImg(darkSrc) {
+    if (state.theme !== 'light' || !darkSrc) return darkSrc;
+    return getLightCardSrc(darkSrc);
+  }
+
+  function applyTheme() {
+    var isLight = state.theme === 'light';
+    var dict = I18N[state.lang];
+    el.html.setAttribute('data-theme', state.theme);
+    if (el.themeMeta) {
+      el.themeMeta.setAttribute('content', isLight ? '#f0f1eb' : '#070a08');
+    }
+    for (var i = 0; i < el.themeBtns.length; i += 1) {
+      var btn = el.themeBtns[i];
+      var mode = btn.getAttribute('data-set-theme');
+      var active = mode === state.theme;
+      var lbl = mode === 'light' ? dict.theme_light_lbl : dict.theme_dark_lbl;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+    }
+    var themedImgs = document.querySelectorAll('[data-dark-src]');
+    for (var m = 0; m < themedImgs.length; m += 1) {
+      var darkSrc = themedImgs[m].getAttribute('data-dark-src');
+      var lightSrc = themedImgs[m].getAttribute('data-light-src') || getLightCardSrc(darkSrc);
+      var nextSrc = isLight ? lightSrc : darkSrc;
+      if (themedImgs[m].getAttribute('src') !== nextSrc) {
+        themedImgs[m].setAttribute('src', nextSrc);
+      }
+    }
   }
 
   function loadArray(key) {
@@ -1171,6 +1230,7 @@
     renderCustomSection();
     renderCatalog();
     updateCounters();
+    applyTheme();
     if (el.suiteDrawer.classList.contains('is-open')) {
       renderDrawerBody();
     }
@@ -1251,7 +1311,7 @@
         '<article class="course-row' + (visible ? '' : ' is-hidden') + '" data-course-id="' + c.id + '">' +
           '<span class="course-index">' + c.code + '</span>' +
           '<div class="course-main" data-inspect="' + c.id + '" tabindex="0" role="button" aria-label="' + escapeHtml(copy.title) + '">' +
-            '<img class="course-inline-thumb" src="' + c.img + '" alt="' + escapeHtml(copy.title) + '" width="420" height="280" loading="lazy">' +
+            '<img class="course-inline-thumb" src="' + getThemeImg(c.img) + '" data-dark-src="' + c.img + '" alt="' + escapeHtml(copy.title) + '" width="420" height="280" loading="lazy">' +
             '<h3 class="course-title">' + escapeHtml(copy.title) + '</h3>' +
             '<p class="course-sub">' + escapeHtml(copy.sub) + '</p>' +
           '</div>' +
@@ -1400,7 +1460,7 @@
 
       el.drawerBody.innerHTML =
         '<h2 class="drawer-title" id="drawerHeading">' + escapeHtml(dict.plan_title) + '</h2>' +
-        '<p class="mono-label" style="color:var(--lime)">' + escapeHtml(dict.plan_metrics(m.count, m.hours, m.months, m.total, m.monthly)) + '</p>' +
+        '<p class="mono-label accent-ink">' + escapeHtml(dict.plan_metrics(m.count, m.hours, m.months, m.total, m.monthly)) + '</p>' +
         planRows +
         '<div class="drawer-footer-actions">' +
           '<a class="drawer-btn-primary" href="' + buildWaLink(dict.wa_plan_msg(m.items, m.hours, m.total)) + '" target="_blank" rel="noopener">' + escapeHtml(dict.plan_wa_cta) + '</a>' +
@@ -1437,9 +1497,9 @@
     }).join('');
 
     el.drawerBody.innerHTML =
-      '<img class="drawer-cover" src="' + c.img + '" alt="' + escapeHtml(copy.title) + '" width="420" height="280">' +
+      '<img class="drawer-cover" src="' + getThemeImg(c.img) + '" data-dark-src="' + c.img + '" alt="' + escapeHtml(copy.title) + '" width="420" height="280">' +
       '<div>' +
-        '<span class="mono-label" style="color:var(--lime)">' + escapeHtml(c.tag) + '</span>' +
+        '<span class="mono-label accent-ink">' + escapeHtml(c.tag) + '</span>' +
         '<h2 class="drawer-title" id="drawerHeading">' + escapeHtml(copy.title) + '</h2>' +
       '</div>' +
       '<div class="drawer-analogy"><span class="mono-label muted">' + escapeHtml(dict.analogy_lbl) + ': </span>' + escapeHtml(copy.analogy) + '</div>' +
@@ -1451,11 +1511,11 @@
       '</div>' +
       '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.roles_lbl) + '</span><ul class="drawer-bullets">' + rolesHtml + '</ul></div>' +
       '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.salaries_lbl) + '</span>' + salariesHtml + '</div>' +
-      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.prereqs_lbl) + '</span><p style="margin:0;font-size:0.9rem;color:var(--muted)">' + escapeHtml(copy.prereqs) + '</p></div>' +
+      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.prereqs_lbl) + '</span><p class="muted" style="margin:0;font-size:0.9rem">' + escapeHtml(copy.prereqs) + '</p></div>' +
       '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.certs_lbl) + '</span><ul class="drawer-bullets">' + certsHtml + '</ul></div>' +
       '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.capstone_lbl) + '</span><p style="margin:0;font-size:0.9rem">' + escapeHtml(copy.capstone) + '</p></div>' +
-      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.ai_lbl) + '</span><p style="margin:0;font-size:0.9rem;color:var(--muted)">' + escapeHtml(copy.aiImpact) + '</p></div>' +
-      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.interview_lbl) + '</span><p style="margin:0;font-size:0.92rem;color:var(--lime)">' + escapeHtml(copy.interviewQ) + '</p></div>' +
+      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.ai_lbl) + '</span><p class="muted" style="margin:0;font-size:0.9rem">' + escapeHtml(copy.aiImpact) + '</p></div>' +
+      '<div class="drawer-block"><span class="mono-label muted">' + escapeHtml(dict.interview_lbl) + '</span><p class="accent-ink" style="margin:0;font-size:0.92rem;font-weight:600">' + escapeHtml(copy.interviewQ) + '</p></div>' +
       '<div class="drawer-progress-wrap">' +
         '<div style="display:flex;justify-content:space-between"><span class="mono-label muted">' + escapeHtml(dict.progress_lbl) + '</span><span class="mono-label">' + doneList.length + '/' + copy.milestones.length + '</span></div>' +
         '<div class="drawer-progress-track"><div class="drawer-progress-fill" style="transform:scaleX(' + pct.toFixed(3) + ')"></div></div>' +
@@ -1778,6 +1838,17 @@
       });
     }
 
+    for (var th = 0; th < el.themeBtns.length; th += 1) {
+      el.themeBtns[th].addEventListener('click', function () {
+        var nextTheme = this.getAttribute('data-set-theme');
+        if (nextTheme && nextTheme !== state.theme) {
+          state.theme = nextTheme;
+          saveTheme(nextTheme);
+          applyTheme();
+        }
+      });
+    }
+
     for (var t = 0; t < el.trackTriggers.length; t += 1) {
       el.trackTriggers[t].addEventListener('click', function () {
         var cat = this.getAttribute('data-track-filter') || 'all';
@@ -1996,9 +2067,14 @@
 
     var wasHidden = !anim.hoverCourse;
     var c = findCourse(row.getAttribute('data-course-id'));
-    if (el.floatingPreviewImg && el.floatingPreviewImg.getAttribute('src') !== c.img) {
-      el.floatingPreviewImg.setAttribute('src', c.img);
-      el.floatingPreviewImg.setAttribute('alt', c[state.lang].title);
+    if (el.floatingPreviewImg) {
+      var prevSrc = getThemeImg(c.img);
+      el.floatingPreviewImg.setAttribute('data-dark-src', c.img);
+      el.floatingPreviewImg.setAttribute('data-light-src', getLightCardSrc(c.img));
+      if (el.floatingPreviewImg.getAttribute('src') !== prevSrc) {
+        el.floatingPreviewImg.setAttribute('src', prevSrc);
+        el.floatingPreviewImg.setAttribute('alt', c[state.lang].title);
+      }
     }
     if (el.floatingPreviewTag) el.floatingPreviewTag.textContent = c.tag;
 
@@ -2064,6 +2140,7 @@
 
   function init() {
     cacheTrackStacks();
+    applyTheme();
     applyStaticI18n();
     wireEvents();
 

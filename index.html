@@ -51,7 +51,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62.5,100..900&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2026v10">
+  <script>
+    try {
+      if (localStorage.getItem('khalil_cyber_theme_v1') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=2026v16">
 </head>
 <body class="is-intro">
 
@@ -73,6 +80,14 @@
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn is-active" data-set-lang="ar" aria-pressed="true">عربي</button>
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn is-active" data-set-theme="dark" aria-pressed="true" aria-label="الوضع الداكن" title="الوضع الداكن">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" aria-label="الوضع الفاتح" title="الوضع الفاتح">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
         </div>
         <button type="button" class="nav-bag-btn" id="openPlanNav" aria-label="Open study plan">
           <span class="mono-dot" aria-hidden="true"></span>
@@ -103,8 +118,8 @@
             </div>
 
             <div class="vf-media" id="heroMedia">
-              <img src="assets/portrait-bw.webp?v=3" alt="Khalil Khalil portrait monochrome" width="520" height="660" class="portrait-bw" decoding="async">
-              <img src="assets/portrait-color.webp?v=3" alt="" width="520" height="660" class="portrait-color" id="portraitColor" aria-hidden="true" decoding="async">
+              <img src="assets/portrait-bw-light.webp?v=4" data-dark-src="assets/portrait-bw-light.webp?v=4" data-light-src="assets/portrait-bw.webp?v=4" alt="Khalil Khalil portrait monochrome" width="520" height="660" class="portrait-bw" id="portraitBw" decoding="async">
+              <img src="assets/portrait-color-light.webp?v=4" data-dark-src="assets/portrait-color-light.webp?v=4" data-light-src="assets/portrait-color.webp?v=4" alt="" width="520" height="660" class="portrait-color" id="portraitColor" aria-hidden="true" decoding="async">
             </div>
           </div>
 
@@ -343,7 +358,7 @@
               </div>
 
               <div class="wa-preview-box">
-                <span class="mono-label" style="color:var(--lime)" data-i18n="cust_preview_lbl">معاينة رسالة واتساب الجاهزة:</span>
+                <span class="mono-label accent-ink" data-i18n="cust_preview_lbl">معاينة رسالة واتساب الجاهزة:</span>
                 <pre class="wa-preview-text" id="waPreviewText"></pre>
               </div>
 
@@ -389,7 +404,7 @@
   <!-- Desktop Cursor Floating Preview -->
   <div class="floating-preview" id="floatingPreview" aria-hidden="true">
     <div class="fp-frame">
-      <img src="assets/cyber-01.webp" alt="" id="floatingPreviewImg" width="420" height="280">
+      <img src="assets/cyber-01.webp" data-dark-src="assets/cyber-01.webp" data-light-src="assets/cyber-01-light.webp" alt="" id="floatingPreviewImg" width="420" height="280">
       <span class="fp-tag mono-label" id="floatingPreviewTag">PREVIEW // 01</span>
     </div>
   </div>
@@ -410,6 +425,6 @@
     </div>
   </aside>
 
-  <script src="js/app.js?v=2026v11"></script>
+  <script src="js/app.js?v=2026v16"></script>
 </body>
 </html>
