@@ -245,7 +245,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.2vw, 32px);
+  gap: clamp(10px, 1.8vw, 28px);
 }
 
 .nav-links a {
@@ -254,6 +254,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
   opacity: 0.8;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
